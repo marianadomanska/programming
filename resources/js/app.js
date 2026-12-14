@@ -1,4 +1,5 @@
 import './bootstrap';
+import Alpine from 'alpinejs';
 import $ from 'jquery';
 import select2 from 'select2';
 import duallistbox from 'bootstrap4-duallistbox';
@@ -32,3 +33,6 @@ $(function () {
     });
 }
 });
+
+window.Alpine = Alpine;
+Alpine.start();

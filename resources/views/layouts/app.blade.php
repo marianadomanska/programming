@@ -182,7 +182,30 @@
     color: #70234d;
 }
 
-    </style>
+
+        /* LAB8 MENU FIX */
+        nav {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            overflow-x: auto;
+        }
+
+        nav > * {
+            flex: 0 0 auto;
+        }
+
+        nav a {
+            margin-right: 0 !important;
+        }
+
+        nav form button {
+            margin-right: 0 !important;
+            white-space: nowrap;
+        }
+</style>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -195,6 +218,25 @@
         <a href="{{ route('services.index') }}">Послуги</a>
         <a href="{{ route('site.masters') }}">Наші майстри</a>
         <a href="{{ route('stats.pages') }}">Статистика</a>
+            <a href="{{ route('blog.index') }}">Блог</a>
+
+        @auth
+            <a href="{{ route('blog.admin') }}">Керування блогом</a>
+            <a href="{{ route('users.index') }}">Користувачі</a>
+            <a href="{{ route('profile.edit') }}">Мій профіль</a>
+
+            <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+                @csrf
+                <button type="submit" style="background:none;border:0;cursor:pointer;color:black;font-size:inherit;margin-right:40px;">
+                    Вийти
+                </button>
+            </form>
+        @endauth
+
+        @guest
+            <a href="{{ route('login') }}">Увійти</a>
+            <a href="{{ route('register') }}">Реєстрація</a>
+        @endguest
     </nav>
 
     <main>
