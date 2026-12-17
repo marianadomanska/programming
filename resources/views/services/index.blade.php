@@ -16,6 +16,15 @@
     </a>
 </p>
 
+@can('create', \App\Models\Service::class)
+<p>
+    <a href="{{ route('services.create') }}"
+       style="display:inline-block;background:#FFD1DC;padding:12px 20px;border-radius:8px;color:black;text-decoration:none;">
+        {{ $lang === 'en' ? 'Add service' : 'Додати послугу' }}
+    </a>
+</p>
+@endcan
+
 <table class="services-table">
     <thead>
         <tr>
