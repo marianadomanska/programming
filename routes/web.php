@@ -41,22 +41,51 @@ Route::get('/masters', [SiteController::class, 'masters'])->name('site.masters')
 
 Route::post('/masters', [SiteController::class, 'masterBooking'])->name('masters.booking');
 Route::resource('country', CountryController::class);
-Route::resource('services', ServiceController::class);
+Route::resource('services', ServiceController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth');
+
+Route::resource('services', ServiceController::class)
+    ->only(['index', 'show']);
 Route::get('/stats', [StatsController::class, 'pages'])
 ->name('stats.pages');
 Route::get('/stats/detail', [StatsController::class, 'detail'])
 ->name('stats.detail');
 Route::get('/stats/services', [StatsController::class, 'popularServices'])
     ->name('stats.services');
-Route::get('/blog/admin', [BlogController::class, 'admin'])
-    ->name('blog.admin');
+Route::middleware('auth')->group(function () {
+    Route::get('/blog/admin', [BlogController::class, 'admin'])
+        ->name('blog.admin');
 
-Route::get('/blog/{blog}/tags', [BlogController::class, 'tags'])
-    ->name('blog.tags');
+    Route::get('/blog/{blog}/tags', [BlogController::class, 'tags'])
+        ->name('blog.tags');
 
-Route::post('/blog/{blog}/tags', [BlogController::class, 'tagsStore'])
-    ->name('blog.tags.store');
+    Route::post('/blog/{blog}/tags', [BlogController::class, 'tagsStore'])
+        ->name('blog.tags.store');
 
-Route::resource('blog', BlogController::class);
-Route::resource('filters', FilterController::class)
-    ->except(['show']);
+    Route::resource('blog', BlogController::class)
+        ->except(['index', 'show']);
+
+    Route::resource('filters', FilterController::class)
+        ->except(['show']);
+});
+
+Route::get('/blog', [BlogController::class, 'index'])
+    ->name('blog.index');
+
+Route::get('/blog/{blog}', [BlogController::class, 'show'])
+    ->name('blog.show');
+
+Route::view('/dashboard', 'dashboard')
+    ->middleware('auth')
+    ->name('dashboard');
+
+require __DIR__ . '/auth.php';
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [\App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->middleware('auth')->name('users.index');
