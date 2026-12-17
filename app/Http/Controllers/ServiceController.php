@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Service;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ServiceController extends Controller
 {
@@ -33,6 +34,7 @@ public function index()
 
     public function create()
     {
+        Gate::authorize('create', Service::class);
        return view('services.create');
     }
 
@@ -41,6 +43,7 @@ public function index()
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', Service::class);
         $data = $request->validate([
         'name' => 'required|string|max:255',
         'category' => 'required|in:Перукарські послуги,Манікюрні послуги,Послуги візажиста,Послуги лашмейкера',
@@ -79,6 +82,7 @@ public function show(Service $service)
      */
     public function edit(service $service)
     {
+        Gate::authorize('update', $service);
       return view('services.edit', compact('service'));
     }
 
@@ -87,6 +91,7 @@ public function show(Service $service)
      */
     public function update(Request $request, service $service)
     {
+        Gate::authorize('update', $service);
            $data = $request->validate([
         'name' => 'required|string|max:255',
         'category' => 'required|in:Перукарські послуги,Манікюрні послуги,Послуги візажиста,Послуги лашмейкера',
@@ -105,6 +110,7 @@ public function show(Service $service)
      */
     public function destroy(service $service)
     {
+        Gate::authorize('delete', $service);
            $service->delete();
 
     return redirect()->route('services.index');

@@ -52,12 +52,15 @@
     {{ $description }}
 </p>
 
+@can('update', $service)
 <p>
     <a href="{{ route('services.edit', $service) }}">
         {{ $lang === 'en' ? 'Edit service' : 'Редагувати послугу' }}
     </a>
 </p>
+@endcan
 
+@can('delete', $service)
 <form action="{{ route('services.destroy', $service) }}"
       method="POST"
       onsubmit="return confirm('Ви впевнені, що хочете видалити послугу?');">
@@ -68,6 +71,7 @@
         {{ $lang === 'en' ? 'Delete service' : 'Видалити послугу' }}
     </button>
 </form>
+@endcan
 
 <p>
     <a href="{{ route('services.index', ['lang' => $lang]) }}">

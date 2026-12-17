@@ -221,8 +221,13 @@
             <a href="{{ route('blog.index') }}">Блог</a>
 
         @auth
-            <a href="{{ route('blog.admin') }}">Керування блогом</a>
-            <a href="{{ route('users.index') }}">Користувачі</a>
+            <a href="{{ route('cabinet.index') }}">Мій кабінет</a>
+            @can('create', \App\Models\Blog::class)
+                <a href="{{ route('blog.admin') }}">Керування блогом</a>
+            @endcan
+            @if(auth()->user()->hasRole('admin'))
+                <a href="{{ route('users.index') }}">Користувачі</a>
+            @endif
             <a href="{{ route('profile.edit') }}">Мій профіль</a>
 
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">

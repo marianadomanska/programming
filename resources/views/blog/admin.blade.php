@@ -337,9 +337,11 @@
                     </td>
 
                     <td>
+                        @can('update', $blog)
                         <a href="{{ route('blog.edit', $blog) }}">
                             Редагувати
                         </a>
+                        @endcan
                     </td>
                 </tr>
             @empty

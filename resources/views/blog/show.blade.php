@@ -79,9 +79,11 @@
     <div style="white-space: pre-line;">{{ $blog->text }}</div>
 
     <p>
+        @can('update', $blog)
         <a href="{{ route('blog.edit', $blog) }}">
             Редагувати запис
         </a>
+        @endcan
     </p>
 
     <p>

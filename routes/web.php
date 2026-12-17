@@ -88,4 +88,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [\App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->middleware('auth')->name('users.index');
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}/edit', [\App\Http\Controllers\UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [\App\Http\Controllers\UserController::class, 'destroy'])->name('users.destroy');
+});
+
+
+Route::get('/cabinet', [\App\Http\Controllers\CabinetController::class, 'index'])
+    ->middleware('auth')
+    ->name('cabinet.index');
